@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple C – Quantum Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Instrument Sans', sans-serif; background: #fffdf9; color: #1a1208; }
+
+  /* TOP BAR */
+  .topbar {
+    background: #1a1208; color: rgba(255,255,255,0.45);
+    padding: 0.45rem 3rem; font-size: 0.65rem; letter-spacing: 0.08em;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar a { color: rgba(255,255,255,0.45); text-decoration: none; margin-left: 2rem; transition: color 0.15s; }
+  .topbar a:hover { color: rgba(255,255,255,0.9); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: #fffdf9; border-bottom: 1px solid #e8e0d0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700;
+    letter-spacing: -0.01em; color: #1a1208;
+  }
+  .logo em { font-style: italic; color: #d97706; }
+  .tabs { display: flex; gap: 0; }
+  .tab {
+    text-decoration: none; color: #888; font-size: 0.8rem; font-weight: 500;
+    padding: 0 1.3rem; height: 64px; display: flex; align-items: center;
+    border-bottom: 2px solid transparent; transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .tab:hover { color: #1a1208; }
+  .tab.active { color: #1a1208; border-bottom-color: #d97706; }
+  .nav-right { display: flex; gap: 0.8rem; align-items: center; }
+  .pill-btn {
+    background: transparent; color: #888; border: 1px solid #ddd;
+    padding: 0.4rem 1rem; font-size: 0.75rem; font-family: 'Instrument Sans', sans-serif;
+    border-radius: 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .pill-btn:hover { border-color: #aaa; color: #1a1208; }
+  .pill-btn-solid {
+    background: #d97706; color: #fff; border: 1px solid #d97706;
+    padding: 0.4rem 1.2rem; font-size: 0.75rem; font-weight: 600;
+    font-family: 'Instrument Sans', sans-serif; border-radius: 20px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .pill-btn-solid:hover { background: #b45309; }
+
+  /* HERO */
+  #hero {
+    display: grid; grid-template-columns: 3fr 2fr;
+    min-height: calc(100vh - 106px);
+    border-bottom: 1px solid #e8e0d0;
+  }
+  .hero-left {
+    padding: 6rem 4rem; display: flex; flex-direction: column;
+    justify-content: center; border-right: 1px solid #e8e0d0;
+  }
+  .eyebrow {
+    font-size: 0.7rem; font-weight: 600; color: #d97706;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+    margin-bottom: 1.8rem; color: #1a1208;
+  }
+  h1 em { font-style: italic; color: #d97706; }
+  .hero-p { font-size: 1rem; color: #666; line-height: 1.8; max-width: 460px; margin-bottom: 3rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-amber { background: #d97706; color: #fff; border: none; padding: 0.75rem 1.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; font-family: 'Instrument Sans', sans-serif; cursor: pointer; text-decoration: none; transition: background 0.15s; }
+  .btn-amber:hover { background: #b45309; }
+  .btn-line { background: transparent; color: #1a1208; border: 1px solid #c8bca8; padding: 0.75rem 1.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; font-family: 'Instrument Sans', sans-serif; cursor: pointer; text-decoration: none; transition: border-color 0.15s; }
+  .btn-line:hover { border-color: #888; }
+  .hero-right {
+    padding: 4rem 3rem; background: #f5f0e8;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hero-fact-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 1.5rem; }
+  .stats-col { display: flex; flex-direction: column; gap: 2rem; }
+  .sc-stat { }
+  .sc-n { font-family: 'Fraunces', serif; font-size: 2.8rem; font-weight: 700; color: #d97706; display: block; line-height: 1; margin-bottom: 0.3rem; }
+  .sc-l { font-size: 0.78rem; color: #888; }
+  .hero-research-preview {
+    border-top: 1px solid #e0d8cc; padding-top: 2rem;
+  }
+  .preview-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 1rem; }
+  .preview-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 500;
+    background: #fff; border: 1px solid #e0d8cc; color: #666;
+    padding: 0.3rem 0.75rem; border-radius: 4px; margin: 0.25rem 0.2rem 0 0;
+    transition: border-color 0.15s;
+  }
+  .preview-tag:hover { border-color: #d97706; color: #d97706; }
+
+  /* SECTION WRAPPER */
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 3rem; }
+  .full-section { border-bottom: 1px solid #e8e0d0; }
+  .sh { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .sh-left .sl { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #d97706; margin-bottom: 0.5rem; }
+  h2 { font-family: 'Fraunces', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700; letter-spacing: -0.01em; }
+  .sh-right { font-size: 0.82rem; color: #888; line-height: 1.7; max-width: 380px; text-align: right; }
+
+  /* RESEARCH AREAS */
+  .areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e8e0d0; border: 1px solid #e8e0d0; }
+  .area {
+    background: #fffdf9; padding: 2.2rem;
+    transition: background 0.2s;
+  }
+  .area:hover { background: #fef3c7; }
+  .area-n { font-size: 0.62rem; color: #d97706; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 1.2rem; display: block; }
+  .area h3 { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; line-height: 1.3; }
+  .area p { font-size: 0.8rem; color: #777; line-height: 1.75; }
+
+  /* PUBLICATIONS */
+  #publications { background: #f5f0e8; }
+  .pub-feed { display: flex; flex-direction: column; }
+  .pub-entry {
+    display: grid; grid-template-columns: 120px 1fr 160px;
+    gap: 2rem; align-items: start;
+    padding: 1.8rem 0; border-bottom: 1px solid #e0d8cc;
+  }
+  .pub-entry:first-child { border-top: 1px solid #e0d8cc; }
+  .pe-meta { }
+  .pe-date { font-size: 0.72rem; color: #aaa; margin-bottom: 0.4rem; font-weight: 500; }
+  .pe-badge { display: inline-block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #d97706; background: rgba(217,119,6,0.1); padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .pe-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.5rem; }
+  .pe-authors { font-size: 0.75rem; color: #999; }
+  .pe-venue { font-size: 0.7rem; font-style: italic; color: #bbb; text-align: right; }
+  .more-link { display: inline-block; margin-top: 2rem; font-size: 0.82rem; font-weight: 500; color: #d97706; text-decoration: none; }
+  .more-link:hover { text-decoration: underline; }
+
+  /* TEAM */
+  .team-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .tc {
+    background: #f5f0e8; border: 1px solid #e8e0d0; border-radius: 8px;
+    overflow: hidden; transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .tc:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-color: #c8bca8; }
+  .tc-photo {
+    aspect-ratio: 1; background: #e8e0d0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem; border-bottom: 1px solid #e8e0d0;
+  }
+  .tc-body { padding: 1.4rem; }
+  .tc-body h3 { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .tc-role { font-size: 0.68rem; color: #d97706; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .tc-body p { font-size: 0.75rem; color: #888; line-height: 1.65; }
+
+  /* CONTACT */
+  #contact { background: #1a1208; color: #e8d8b8; }
+  #contact .section-wrap { padding: 5rem 3rem; }
+  #contact .sh-left .sl { color: #d97706; }
+  #contact h2 { color: #e8d8b8; }
+  #contact .sh-right { color: #666; text-align: left; }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; }
+  .c-info p { font-size: 0.88rem; color: #777; line-height: 1.8; margin-bottom: 2rem; }
+  .c-detail { margin-bottom: 1rem; }
+  .c-detail strong { display: block; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #555; margin-bottom: 0.2rem; }
+  .c-detail span { font-size: 0.85rem; color: #999; }
+  form { display: flex; flex-direction: column; gap: 0.8rem; }
+  input, textarea, select {
+    background: #221a0a; border: 1px solid #2e2214; color: #e8d8b8;
+    padding: 0.8rem 1rem; border-radius: 6px;
+    font-family: 'Instrument Sans', sans-serif; font-size: 0.82rem;
+    outline: none; transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: #d97706; }
+  input::placeholder, textarea::placeholder { color: #44362a; }
+  textarea { min-height: 115px; resize: vertical; }
+  select { appearance: none; cursor: pointer; }
+  option { background: #221a0a; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .submit-amber { background: #d97706; color: #fff; border: none; padding: 0.8rem; border-radius: 6px; font-family: 'Instrument Sans', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  .submit-amber:hover { background: #b45309; }
+
+  /* FOOTER */
+  footer {
+    background: #120e06; border-top: 1px solid #2e2214;
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: #55412a; flex-wrap: wrap; gap: 1rem;
+  }
+  footer a { color: #55412a; text-decoration: none; margin-left: 1.5rem; transition: color 0.15s; }
+  footer a:hover { color: #d97706; }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .areas-grid { grid-template-columns: 1fr; }
+    .team-cards { grid-template-columns: 1fr 1fr; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .pub-entry { grid-template-columns: 1fr; }
+    .pe-venue { text-align: left; }
+    .tabs { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Quantum Research Institute · Cambridge, MA · research@qinstitute.io</span>
+  <div>
+    <a href="#">arXiv</a>
+    <a href="#">GitHub</a>
+    <a href="#">Press</a>
+  </div>
+</div>
+
+<nav>
+  <div class="logo"><em>Q</em>Institute</div>
+  <div class="tabs">
+    <a href="#hero" class="tab active">Home</a>
+    <a href="#areas" class="tab">Research</a>
+    <a href="#publications" class="tab">Publications</a>
+    <a href="#team" class="tab">Team</a>
+    <a href="#contact" class="tab">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="pill-btn">Newsletter</button>
+    <button class="pill-btn-solid">Apply Now</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Quantum Computing Research · Est. 2024</div>
+    <h1>Advancing the <em>Quantum</em><br>Frontier Together</h1>
+    <p class="hero-p">We are an independent research institute dedicated to fundamental and applied quantum computing science — from fault-tolerant architectures to algorithms that will transform industry.</p>
+    <div class="hero-btns">
+      <a href="#areas" class="btn-amber">Explore Research</a>
+      <a href="#publications" class="btn-line">Read Publications</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div>
+      <div class="hero-fact-label">By the numbers</div>
+      <div class="stats-col">
+        <div class="sc-stat"><span class="sc-n">47</span><span class="sc-l">Peer-reviewed publications</span></div>
+        <div class="sc-stat"><span class="sc-n">12</span><span class="sc-l">Research fellows & scientists</span></div>
+        <div class="sc-stat"><span class="sc-n">8</span><span class="sc-l">Active research projects</span></div>
+      </div>
+    </div>
+    <div class="hero-research-preview">
+      <div class="preview-label">Research Areas</div>
+      <span class="preview-tag">Error Correction</span>
+      <span class="preview-tag">Algorithms</span>
+      <span class="preview-tag">Hardware</span>
+      <span class="preview-tag">Networks</span>
+      <span class="preview-tag">Simulation</span>
+      <span class="preview-tag">Applied Quantum</span>
+    </div>
+  </div>
+</section>
+
+<div class="full-section" id="areas">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="sl">Research Programs</div>
+        <h2>What We Investigate</h2>
+      </div>
+      <div class="sh-right">Six core programs spanning theory, hardware, algorithms, and applications of quantum computing.</div>
+    </div>
+    <div class="areas-grid">
+      <div class="area"><span class="area-n">01</span><h3>Quantum Error Correction</h3><p>Fault-tolerant architectures using surface codes, topological qubits, and novel stabilizer methods toward large-scale computation.</p></div>
+      <div class="area"><span class="area-n">02</span><h3>Quantum Algorithms</h3><p>Provably superior algorithms for optimization, machine learning, and simulation demonstrating genuine quantum advantage.</p></div>
+      <div class="area"><span class="area-n">03</span><h3>Quantum Networks</h3><p>Entanglement distribution, repeater protocols, and secure quantum communication for the emerging quantum internet.</p></div>
+      <div class="area"><span class="area-n">04</span><h3>Quantum Hardware</h3><p>Advancing superconducting and photonic qubit platforms — pushing coherence times and gate fidelity records forward.</p></div>
+      <div class="area"><span class="area-n">05</span><h3>Quantum Simulation</h3><p>Simulating complex physical and chemical processes using quantum devices for drug discovery and materials science.</p></div>
+      <div class="area"><span class="area-n">06</span><h3>Applied Quantum Hybrid</h3><p>Quantum-classical hybrid methods bridging near-term noisy devices with real-world applications in industry.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="full-section" id="publications">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="sl">Latest Research</div>
+        <h2>Publications</h2>
+      </div>
+      <a href="#" class="btn-line" style="flex-shrink:0">View All Papers →</a>
+    </div>
+    <div class="pub-feed">
+      <div class="pub-entry">
+        <div class="pe-meta"><div class="pe-date">Feb 2025</div><div class="pe-badge">Error Correction</div></div>
+        <div><div class="pe-title">Threshold Theorem Extensions for Concatenated Topological Codes Under Realistic Noise</div><div class="pe-authors">A. Chen · R. Patel · S. Novikov</div></div>
+        <div class="pe-venue">Physical Review Letters</div>
+      </div>
+      <div class="pub-entry">
+        <div class="pe-meta"><div class="pe-date">Jan 2025</div><div class="pe-badge">Algorithms</div></div>
+        <div><div class="pe-title">Quantum Approximate Optimization with Adaptive Layer Growth</div><div class="pe-authors">L. Marchetti · J. Kim · K. Osei</div></div>
+        <div class="pe-venue">Nature Quantum Information</div>
+      </div>
+      <div class="pub-entry">
+        <div class="pe-meta"><div class="pe-date">Dec 2024</div><div class="pe-badge">Networks</div></div>
+        <div><div class="pe-title">Entanglement Purification Rates in Multi-Hop Quantum Repeater Chains</div><div class="pe-authors">S. Novikov · F. Al-Rashidi</div></div>
+        <div class="pe-venue">Physical Review A</div>
+      </div>
+      <div class="pub-entry">
+        <div class="pe-meta"><div class="pe-date">Nov 2024</div><div class="pe-badge">Hardware</div></div>
+        <div><div class="pe-title">Superconducting Transmon Coherence Above 1ms via Novel Substrate Engineering</div><div class="pe-authors">J. Kim · R. Patel · A. Chen</div></div>
+        <div class="pe-venue">Science</div>
+      </div>
+    </div>
+    <a href="#" class="more-link">Browse all 47 publications →</a>
+  </div>
+</div>
+
+<div class="full-section" id="team">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="sl">Our People</div>
+        <h2>The Research Team</h2>
+      </div>
+      <div class="sh-right">Scientists from the world's leading quantum institutions, united by a passion for rigorous, open science.</div>
+    </div>
+    <div class="team-cards">
+      <div class="tc">
+        <div class="tc-photo">🔬</div>
+        <div class="tc-body"><h3>Dr. Alexandra Chen</h3><div class="tc-role">Director · Co-Founder</div><p>PhD MIT. Quantum error correction. Former IBM Quantum. Leads stabilizer code research.</p></div>
+      </div>
+      <div class="tc">
+        <div class="tc-photo">⚛️</div>
+        <div class="tc-body"><h3>Dr. Rohan Patel</h3><div class="tc-role">Head of Hardware</div><p>Superconducting qubits. Former Google Quantum AI. 12 patents in device fabrication.</p></div>
+      </div>
+      <div class="tc">
+        <div class="tc-photo">🧮</div>
+        <div class="tc-body"><h3>Dr. Luca Marchetti</h3><div class="tc-role">Head of Algorithms</div><p>Complexity theorist. PhD ETH Zurich. Published in Nature and Science journals.</p></div>
+      </div>
+      <div class="tc">
+        <div class="tc-photo">🔗</div>
+        <div class="tc-body"><h3>Dr. Sergei Novikov</h3><div class="tc-role">Networks Lead</div><p>Quantum communication. Previously Delft University. Designs repeater protocols.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="contact">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="sl">Contact</div>
+        <h2 style="color:#e8d8b8">Work With Us</h2>
+      </div>
+    </div>
+    <div class="contact-layout">
+      <div class="c-info">
+        <p>Open to research collaborations, academic partnerships, fellowship applications, and funding conversations. We aim to respond within 2 business days.</p>
+        <div class="c-detail"><strong>Email</strong><span>research@qinstitute.io</span></div>
+        <div class="c-detail"><strong>Location</strong><span>Cambridge, MA 02139</span></div>
+        <div class="c-detail"><strong>Phone</strong><span>+1 (617) 555-0142</span></div>
+        <div class="c-detail"><strong>We're interested in</strong><span>Collaborations · Fellowships · Partnerships · Funding · Media</span></div>
+      </div>
+      <form onsubmit="return false;">
+        <div class="row2">
+          <input type="text" placeholder="First name">
+          <input type="text" placeholder="Last name">
+        </div>
+        <input type="email" placeholder="Email address">
+        <input type="text" placeholder="Institution or organization">
+        <select>
+          <option value="" disabled selected>Reason for contact</option>
+          <option>Research Collaboration</option>
+          <option>Partnership</option>
+          <option>Fellowship Application</option>
+          <option>Funding & Grants</option>
+          <option>Press & Media</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Describe your interest or project..."></textarea>
+        <button type="submit" class="submit-amber">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 QInstitute · Quantum Computing Research · Cambridge, MA</span>
+  <div>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Careers</a>
+    <a href="#">arXiv</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Active tab on scroll
+  const sections = ['hero','areas','publications','team','contact'];
+  const tabs = document.querySelectorAll('.tab');
+  window.addEventListener('scroll', () => {
+    let cur = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+    });
+    tabs.forEach(t => {
+      t.classList.toggle('active', t.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>

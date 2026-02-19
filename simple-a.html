@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple A – Quantum Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #fff; color: #111; font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 56px;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky; top: 0; background: #fff; z-index: 50;
+  }
+  .logo { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a { text-decoration: none; color: #555; font-size: 0.82rem; transition: color 0.15s; }
+  nav a:hover { color: #111; }
+  .nav-btn {
+    background: #111; color: #fff; border: none;
+    padding: 0.4rem 1.1rem; font-size: 0.78rem; font-family: 'Inter', sans-serif;
+    cursor: pointer; border-radius: 4px;
+  }
+
+  /* HERO */
+  #hero {
+    max-width: 720px; margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block; background: #f0f0f0; color: #555;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.3rem 0.9rem; border-radius: 20px; margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 600; line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  h1 span { color: #2563eb; }
+  .hero-sub { font-size: 1rem; color: #666; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.75; }
+  .hero-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-blue { background: #2563eb; color: #fff; border: none; padding: 0.7rem 1.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; cursor: pointer; font-family: inherit; text-decoration: none; }
+  .btn-outline { background: #fff; color: #111; border: 1px solid #ddd; padding: 0.7rem 1.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; cursor: pointer; font-family: inherit; text-decoration: none; }
+  .btn-blue:hover { background: #1d4ed8; }
+  .btn-outline:hover { border-color: #aaa; }
+
+  /* STATS ROW */
+  .stats {
+    display: flex; justify-content: center; gap: 0;
+    border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5;
+  }
+  .stat {
+    flex: 1; max-width: 200px; text-align: center;
+    padding: 2rem 1rem; border-right: 1px solid #e5e5e5;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-n { font-size: 2rem; font-weight: 600; color: #2563eb; display: block; margin-bottom: 0.2rem; }
+  .stat-l { font-size: 0.72rem; color: #888; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .sec-label { font-size: 0.72rem; font-weight: 600; color: #2563eb; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+  .sec-desc { color: #666; font-size: 0.92rem; max-width: 520px; margin-bottom: 3rem; line-height: 1.75; }
+  .divider { border: none; border-top: 1px solid #e5e5e5; }
+
+  /* RESEARCH CARDS */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card {
+    border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.8rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); border-color: #bbb; }
+  .card-icon { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
+  .card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.82rem; color: #666; line-height: 1.7; }
+
+  /* PUBLICATIONS */
+  #pubs { background: #f8f9fa; padding: 5rem 3rem; margin: 0; max-width: 100%; }
+  #pubs-inner { max-width: 1100px; margin: 0 auto; }
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+  .pub-row {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    align-items: start; gap: 1.5rem;
+    padding: 1.5rem 0; border-bottom: 1px solid #e5e5e5;
+  }
+  .pub-row:first-child { border-top: 1px solid #e5e5e5; }
+  .pub-year { font-size: 0.8rem; color: #888; font-weight: 500; padding-top: 2px; }
+  .pub-info h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; }
+  .pub-info p { font-size: 0.78rem; color: #888; }
+  .pub-tag { background: #e8eeff; color: #2563eb; font-size: 0.65rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; white-space: nowrap; height: fit-content; margin-top: 2px; letter-spacing: 0.06em; }
+
+  /* TEAM */
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .member { }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #e8eeff; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1rem; border: 1px solid #d5d9f0;
+  }
+  .member h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .role { font-size: 0.72rem; color: #2563eb; font-weight: 500; margin-bottom: 0.5rem; }
+  .member p { font-size: 0.78rem; color: #777; line-height: 1.65; }
+
+  /* CONTACT */
+  #contact-wrap { background: #111; color: #fff; padding: 5rem 3rem; }
+  #contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  #contact-inner h2 { color: #fff; margin-bottom: 0.8rem; }
+  #contact-inner p { color: #aaa; font-size: 0.88rem; line-height: 1.75; margin-bottom: 2rem; }
+  .contact-detail { font-size: 0.82rem; color: #aaa; margin-bottom: 0.6rem; }
+  .contact-detail strong { color: #fff; margin-right: 0.5rem; }
+  form { display: flex; flex-direction: column; gap: 0.8rem; }
+  input, textarea, select {
+    background: #1e1e1e; border: 1px solid #333; color: #fff;
+    padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Inter', sans-serif;
+    font-size: 0.82rem; outline: none; transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: #2563eb; }
+  input::placeholder, textarea::placeholder { color: #555; }
+  textarea { min-height: 110px; resize: vertical; }
+  select { appearance: none; cursor: pointer; }
+  option { background: #1e1e1e; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .submit { background: #2563eb; color: #fff; border: none; padding: 0.75rem; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 3rem; border-top: 1px solid #e5e5e5;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: #aaa; flex-wrap: wrap; gap: 1rem;
+  }
+  footer a { color: #aaa; text-decoration: none; margin-left: 1.5rem; transition: color 0.15s; }
+  footer a:hover { color: #111; }
+
+  @media (max-width: 800px) {
+    .cards { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    #contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    nav ul { display: none; }
+    .pub-row { grid-template-columns: 1fr; }
+    .pub-year { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Quantum Research Co.</div>
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#pubs">Publications</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact-wrap">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Apply Now</button>
+</nav>
+
+<section id="hero">
+  <div class="badge">Quantum Computing · Est. 2024</div>
+  <h1>Research at the Edge of <span>Quantum</span> Possibility</h1>
+  <p class="hero-sub">An independent research institute advancing quantum computing through rigorous science, open collaboration, and curiosity-driven inquiry.</p>
+  <div class="hero-btns">
+    <a href="#research" class="btn-blue">Explore Research</a>
+    <a href="#pubs" class="btn-outline">Read Publications</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><span class="stat-n">47</span><span class="stat-l">Publications</span></div>
+  <div class="stat"><span class="stat-n">12</span><span class="stat-l">Researchers</span></div>
+  <div class="stat"><span class="stat-n">8</span><span class="stat-l">Projects</span></div>
+  <div class="stat"><span class="stat-n">6</span><span class="stat-l">Partners</span></div>
+</div>
+
+<section id="research">
+  <div class="sec-label">Research Areas</div>
+  <h2>What We Work On</h2>
+  <p class="sec-desc">Six core programs spanning the full spectrum of quantum computing — theory, hardware, algorithms, and applications.</p>
+  <div class="cards">
+    <div class="card"><span class="card-icon">⚛️</span><h3>Quantum Error Correction</h3><p>Fault-tolerant architectures using surface codes and novel stabilizer methods for practical large-scale computation.</p></div>
+    <div class="card"><span class="card-icon">🧮</span><h3>Quantum Algorithms</h3><p>Provably superior algorithms for optimization, machine learning, and simulation with demonstrated quantum advantage.</p></div>
+    <div class="card"><span class="card-icon">🔗</span><h3>Quantum Networks</h3><p>Entanglement distribution, repeater protocols, and secure quantum communication for the quantum internet.</p></div>
+    <div class="card"><span class="card-icon">💻</span><h3>Quantum Hardware</h3><p>Advancing superconducting and photonic qubit platforms — pushing coherence times and gate fidelities to new records.</p></div>
+    <div class="card"><span class="card-icon">🔬</span><h3>Quantum Simulation</h3><p>Using quantum systems to simulate complex physical and chemical processes for drug discovery and materials design.</p></div>
+    <div class="card"><span class="card-icon">🌐</span><h3>Applied Quantum</h3><p>Quantum-classical hybrid methods bridging near-term devices with real-world industry applications.</p></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="pubs" style="background:#f8f9fa;padding:5rem 3rem;max-width:100%">
+<div style="max-width:1100px;margin:0 auto">
+  <div class="sec-label">Publications</div>
+  <h2>Latest Research</h2>
+  <p class="sec-desc">Our work appears in Nature, Physical Review Letters, and leading quantum conferences worldwide.</p>
+  <div class="pub-list">
+    <div class="pub-row">
+      <span class="pub-year">Feb 2025</span>
+      <div class="pub-info">
+        <h3>Threshold Theorem Extensions for Concatenated Topological Codes Under Realistic Noise</h3>
+        <p>A. Chen · R. Patel · S. Novikov — Physical Review Letters</p>
+      </div>
+      <span class="pub-tag">Error Correction</span>
+    </div>
+    <div class="pub-row">
+      <span class="pub-year">Jan 2025</span>
+      <div class="pub-info">
+        <h3>Quantum Approximate Optimization with Adaptive Layer Growth</h3>
+        <p>L. Marchetti · J. Kim · K. Osei — Nature Quantum Information</p>
+      </div>
+      <span class="pub-tag">Algorithms</span>
+    </div>
+    <div class="pub-row">
+      <span class="pub-year">Dec 2024</span>
+      <div class="pub-info">
+        <h3>Entanglement Purification Rates in Multi-Hop Quantum Repeater Chains</h3>
+        <p>S. Novikov · F. Al-Rashidi — Physical Review A</p>
+      </div>
+      <span class="pub-tag">Networks</span>
+    </div>
+    <div class="pub-row">
+      <span class="pub-year">Nov 2024</span>
+      <div class="pub-info">
+        <h3>Superconducting Transmon Coherence Above 1ms via Novel Substrate Engineering</h3>
+        <p>J. Kim · R. Patel — Science</p>
+      </div>
+      <span class="pub-tag">Hardware</span>
+    </div>
+  </div>
+  <div style="margin-top:2rem">
+    <a href="#" class="btn-outline" style="display:inline-block">View All Publications →</a>
+  </div>
+</div>
+</section>
+
+<section id="team">
+  <div class="sec-label">Our Team</div>
+  <h2>The Researchers</h2>
+  <p class="sec-desc">Scientists from the world's leading quantum institutions, united by a passion for rigorous discovery.</p>
+  <div class="team-grid">
+    <div class="member"><div class="avatar">🔬</div><h3>Dr. Alexandra Chen</h3><div class="role">Director & Co-Founder</div><p>PhD MIT. Quantum error correction. Former IBM Quantum.</p></div>
+    <div class="member"><div class="avatar">⚛️</div><h3>Dr. Rohan Patel</h3><div class="role">Head of Hardware</div><p>Superconducting qubits. Former Google Quantum AI. 12 patents.</p></div>
+    <div class="member"><div class="avatar">🧮</div><h3>Dr. Luca Marchetti</h3><div class="role">Head of Algorithms</div><p>Complexity theory. PhD ETH Zurich. Nature & Science publications.</p></div>
+    <div class="member"><div class="avatar">🔗</div><h3>Dr. Sergei Novikov</h3><div class="role">Networks Lead</div><p>Quantum communication. Previously Delft University.</p></div>
+  </div>
+</section>
+
+<div id="contact-wrap">
+  <div id="contact-inner">
+    <div>
+      <div class="sec-label" style="color:#60a5fa">Contact</div>
+      <h2>Get in Touch</h2>
+      <p>Open to collaborations, partnerships, fellowship applications, and funding discussions.</p>
+      <div class="contact-detail"><strong>Email</strong> research@quantumco.io</div>
+      <div class="contact-detail"><strong>Phone</strong> +1 (617) 555-0142</div>
+      <div class="contact-detail"><strong>Location</strong> Cambridge, MA 02139</div>
+    </div>
+    <form onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="First name">
+        <input type="text" placeholder="Last name">
+      </div>
+      <input type="email" placeholder="Email address">
+      <select>
+        <option value="" disabled selected>Reason for contact</option>
+        <option>Research Collaboration</option>
+        <option>Partnership</option>
+        <option>Fellowship Application</option>
+        <option>Press & Media</option>
+        <option>Other</option>
+      </select>
+      <textarea placeholder="Your message..."></textarea>
+      <button type="submit" class="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Quantum Research Co. All rights reserved.</span>
+  <div>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">arXiv</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
